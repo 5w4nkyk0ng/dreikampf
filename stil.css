@@ -22,6 +22,8 @@ svg.i{stroke-width:1.75}
 .big{font-weight:600;font-stretch:84%;letter-spacing:-.015em;font-size:calc(clamp(26px,min(30cqh,19cqw),64px)*var(--k))}
 .big small{font-weight:500;color:var(--soft);margin-left:.3em;letter-spacing:0}
 .zielb>.a .big small{font-size:.3em}
+.zielb>.a:has(.los) .lab{white-space:normal}
+@media(orientation:portrait){.bento.zielb:has(.los){grid-template-rows:minmax(0,3.6fr) minmax(0,1.4fr) minmax(0,2fr) minmax(0,1.8fr)}}
 .prfl .f{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
 .los{align-self:flex-start;margin-top:12px;padding:0 16px;line-height:44px;border-radius:10px;background:var(--fg);color:var(--bg);font-weight:500;font-size:calc(16px*var(--k))}
 .ton .plot .flaeche path{opacity:.16}
