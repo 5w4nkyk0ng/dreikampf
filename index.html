@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dreikampf</title>
+<meta name="description" content="Trainingsplan für Schwimmen, Rad und Laufen, der sich nach deinen freien Zeiten und dem Tageslicht richtet.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#101316">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="color.css">
+<link rel="stylesheet" href="drei.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="app">
+ <header id="top"></header>
+ <main><h1 class="vh">Dreikampf</h1><div id="view" style="height:100%"><p style="padding:20px;font-size:20px">Dein Training wird geladen …</p></div>
+  <section id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt"></section>
+  <div id="toast" class="off" role="status"><span></span><button type="button" data-a="undo"></button></div>
+ </main>
+ <nav aria-label="Kategorien"></nav>
+</div>
+<input id="datei" type="file" accept=".csv,.tcx,.gpx,.json,text/csv,application/xml,application/json" multiple hidden>
+<script src="lokal.js"></script>
+<script src="plan.js"></script>
+<script src="motion.js"></script>
+<script src="core.js"></script>
+<script src="training.js"></script>
+<script src="ki.js"></script>
+<script src="ui.js"></script>
+<script src="views.js"></script>
+<script src="view.js"></script>
+<script src="ziele.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

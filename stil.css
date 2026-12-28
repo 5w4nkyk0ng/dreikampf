@@ -1,0 +1,132 @@
+/* Gestaltung: Graphit als Fläche, Farbe nur für die drei Disziplinen.
+   Schwimmen Wasser, Rad Bernstein, Laufen Tartan. Überarbeitet mit unslop von Damir Sokolovsky (@heydamir), CC BY 4.0 */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 800;font-stretch:62% 125%;font-display:swap}
+:root.ton{--bg:#101316;--fg:#eceef0;--t1:#171a1e;--t2:#171a1e;--t3:#1e2226;--t5:color-mix(in srgb,var(--fg) 72%,transparent);--g1:#32373d;--g2:#23272c;--line2:rgba(236,238,240,.08);--on:#101316;--raised:#252a2f;
+ --swim:#4dc3d6;--swimi:#101316;--bike:#f0b84a;--bikei:#101316;--run:#f2715c;--runi:#101316;--gap:12px}
+:root.ton.hell{--bg:#f3f4f5;--fg:#16191c;--t1:#fff;--t2:#fff;--t3:#fff;--g1:#d9dde0;--g2:#e8eaec;--line2:rgba(22,25,28,.1);--on:#fff;--raised:#fff;--swim:#0f7f93;--swimi:#fff;--bike:#a86c00;--bikei:#fff;--run:#c9432e;--runi:#fff}
+#app{padding:max(var(--gap),env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) max(var(--gap),env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left))}
+b,strong,h2,h3{font-weight:600}
+.big,.stack b,.ring b,.rkn b,.ztot b,.tbk b,.cdz,.rt,.rt2,.list,.wm,output,.split b{font-variant-numeric:tabular-nums}
+
+/* Karten */
+.ton .card{box-shadow:inset 0 0 0 1px var(--line2)}
+.ton .card::before,.ton .card::after{display:none}
+.ton button.card:active,.ton button.card.on{color:var(--fg);background:var(--raised);transform:scale(.985)}
+@media(hover:hover){.ton button.card:hover{background:var(--raised);box-shadow:inset 0 0 0 1px var(--line2)}}
+.ton .card.on svg.i,.ton .card:active svg.i{color:var(--t5)}
+.ton .card.on .plot text,.ton .card:active .plot text{fill:color-mix(in srgb,var(--fg) 62%,transparent)}
+.in{padding:clamp(10px,9cqh,20px) clamp(12px,7cqw,20px)}
+.lab{font-weight:500;font-size:calc(clamp(13px,8cqw,15px)*var(--k));color:var(--soft)}
+.lab svg.i{width:18px!important;height:18px!important}
+svg.i{stroke-width:1.75}
+.big{font-weight:600;font-stretch:84%;letter-spacing:-.015em;font-size:calc(clamp(26px,min(30cqh,19cqw),64px)*var(--k))}
+.big small{font-weight:500;color:var(--soft);margin-left:.3em;letter-spacing:0}
+.zielb>.a .big small{font-size:.3em}
+.prfl .f{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.los{align-self:flex-start;margin-top:12px;padding:0 16px;line-height:44px;border-radius:10px;background:var(--fg);color:var(--bg);font-weight:500;font-size:calc(16px*var(--k))}
+.ton .plot .flaeche path{opacity:.16}
+.ton .card .in>svg.i+div>strong{font-size:calc(clamp(14px,9cqw,20px)*var(--k))}
+#ov .body{justify-content:flex-start;gap:clamp(12px,2.4vh,24px)}
+.sub{font-size:calc(clamp(12px,6cqw,14px)*var(--k))}
+.card strong,.zielb .mid.mid,.big.wort{font-weight:600;font-stretch:92%;letter-spacing:-.01em;font-size:calc(clamp(16px,11cqw,26px)*var(--k))}
+.stack b{font-weight:600;font-size:calc(clamp(20px,min(13cqh,18cqw),40px)*var(--k))}
+.when{font-size:calc(clamp(14px,8cqw,18px)*var(--k))}
+.go svg.i{width:28px!important;height:28px!important;margin:0 0 12px}
+.ton .go .in>svg.i.i{color:var(--sp,var(--t5))}
+.set svg.i{width:24px;height:24px;stroke-width:1.5}
+.set strong.strong,.set strong,.w.set strong{font-size:calc(clamp(15px,10cqw,20px)*var(--k));margin-bottom:4px}
+.split{gap:16%}.split i{border-radius:6px;max-width:48px}.split svg.i{width:20px;height:20px}.split b{font-weight:600;font-size:calc(15px*var(--k))}
+
+/* Jede Sportseite trägt die Farbe ihrer Disziplin */
+.ton .sport{--sp:var(--run);--t4:var(--run)}.ton .sport.sp-bike,.ton .sp-bike{--sp:var(--bike);--t4:var(--bike)}.ton .sport.sp-swim,.ton .sp-swim{--sp:var(--swim);--t4:var(--swim)}
+.s1{fill:var(--sp);opacity:.55}.s2{fill:var(--sp);opacity:.45}.s3{fill:var(--sp);opacity:.6}
+.hell .s1,.hell .s2,.hell .s3{fill:var(--sp)}
+.scene{opacity:.55}.welle,.nowline::before{animation:none}
+.zielb .c-swim{--sc:var(--swim)}
+.wm u,.gauge{border-radius:4px}.wm u{height:6px}.wm i{border-radius:4px}
+
+/* Leiste oben und Navigation */
+#top h2,#top .whead b{font-weight:600;font-stretch:96%;letter-spacing:-.01em;font-size:calc(24px*var(--k))}
+#top .whead .t span{font-size:calc(14px*var(--k))}
+.kal,#top .rb{width:44px;height:44px;min-width:44px;border-radius:10px;padding:0}
+.kal text{font-weight:600}.kal svg.i{width:26px;height:26px}
+.ton .kal{color:var(--fg)}.ton .kal.an{background:var(--fg);color:var(--bg)}
+nav{--nr:10px}
+.ton nav .inv{background:var(--raised);color:var(--fg)}
+.ton.hell nav .inv{box-shadow:inset 0 0 0 1px var(--line2)}
+.ton nav .lay{color:color-mix(in srgb,var(--fg) 66%,transparent)}
+nav .b{font-weight:500;border-radius:10px}nav svg.i{width:22px;height:22px}
+@media(orientation:portrait){nav .b{height:48px}nav .b[data-on]{flex-grow:2.2}}
+@media(orientation:landscape) and (max-height:480px){.zielb .e .sub{display:none}.zielb .e strong{font-size:15px}}
+@media(orientation:landscape) and (min-width:761px) and (min-height:481px){
+ nav{width:216px;--nr:10px;padding-top:64px}
+ nav .inv{padding-top:72px}
+ nav .lay{height:auto}
+ nav .b,nav .b[data-on]{flex:none;height:44px;padding:0 12px;gap:12px}
+ nav .b span{font-size:15px}nav svg.i{width:20px;height:20px}
+ nav::before{content:"Dreikampf";position:absolute;left:12px;top:8px;height:28px;line-height:28px;padding-left:40px;font-weight:600;font-stretch:100%;font-size:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M2 7q4-4 8 0t8 0t8 0' stroke='%234dc3d6'/%3E%3Cpath d='M2 14h24' stroke='%23f0b84a'/%3E%3Cpath d='M2 21h15' stroke='%23f2715c'/%3E%3C/svg%3E") 0/28px no-repeat}
+ #app{column-gap:24px}
+}
+
+/* Ziele: der nächste Wettkampf führt, mit seinem Streckenprofil */
+.bento.zielb{grid-template-rows:minmax(0,2.7fr) minmax(0,2.5fr) minmax(0,2fr) minmax(0,1.8fr);grid-template-areas:"a a a a a a" "t t t t t t" "r r s s x x" "b b b e e e"}
+@media(orientation:landscape){.bento.zielb{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"a a a a a a t t t t" "b b r r s s x x e e"}}
+.ton .zielb>.a,.ton .zielb>.b{background:var(--t1)}
+.zielb>.a .big{margin:0;font-size:calc(clamp(40px,min(24cqh,14cqw),88px)*var(--k))}
+.zielb>.a .lab{color:var(--fg);font-size:calc(clamp(16px,4cqw,20px)*var(--k));font-weight:600}
+.cdz{font-size:calc(14px*var(--k))}.cdz b{font-weight:500}
+.cd .in{justify-content:flex-start;gap:4px}.cd:not(.a) .big{margin-block:auto}
+.prfl{flex:1;min-height:0;display:flex;gap:6px;align-items:stretch;margin-top:8px}
+.prfl>div{display:flex;flex-direction:column;min-width:48px;color:var(--sc)}
+.prfl svg{flex:1;min-height:0;width:100%;overflow:visible}
+.prfl .l{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.prfl .f{fill:currentColor;opacity:.14}
+.prfl span{margin-top:8px;font-size:calc(13px*var(--k));color:var(--soft);white-space:nowrap}.prfl span b{color:var(--fg)}
+@container (max-height:150px){.prfl svg{display:none}}
+.rl>button{font-size:calc(16px*var(--k));gap:12px;padding:0 20px 0 12px}
+.rl>button:active,.rl>button.on{background:var(--raised);color:var(--fg)}.rd b{font-size:1.4em;color:var(--fg)}.rn1 b{font-weight:500}.rt2 b{font-size:1.1em}
+@media(hover:hover){.rl>button:hover{background:var(--raised)}}
+.ez div{font-size:calc(14px*var(--k))}
+
+/* Woche */
+.hd b{font-weight:600}.hd:active,.hd.on{transform:none;background:var(--raised)}.hd:active b,.hd.on b{color:var(--fg)}
+.ton .col.now .hd b{background:var(--fg);color:var(--bg)}.ton .mgrid .now{background:var(--fg);color:var(--bg)}
+.ses:active,.ses.on,.bz:active,.bz.on{transform:scale(.97)}@media(hover:hover){.ses:hover{transform:none;filter:brightness(1.08)}}
+.ton .bd{--n:rgba(0,0,0,.3)}.ton.hell .bd{--n:rgba(22,25,28,.05)}
+.ses b,.ses em{font-weight:600}.ring svg{stroke-width:7}
+
+/* Blätter: eine Ebene über den Karten statt einer weißen Fläche */
+:root.ton #ov{--fg:#1b1f23;--bg:#eceef0;box-shadow:inset 0 0 0 1px var(--line2);--raised:#2a2f35}
+:root.ton.hell #ov{--fg:#fff;--bg:#16191c;--raised:#eceef0}
+.ton .box input,.ton .box select{color-scheme:dark}.ton.hell .box input,.ton.hell .box select{color-scheme:light}
+#ov h2{font-weight:600;font-stretch:96%;letter-spacing:-.01em;font-size:calc(clamp(22px,3.4vmin,30px)*var(--k))}
+#ov p{font-size:calc(16px*var(--k));line-height:1.5}
+.fl>.q,legend{font-weight:500;font-size:calc(14px*var(--k));color:var(--soft);margin-bottom:8px}
+.box{align-items:center;border:1px solid transparent;border-radius:10px;background:color-mix(in srgb,currentColor 7%,transparent);padding:0 12px}
+.box input,.box select{height:48px;font-weight:500;font-stretch:100%;font-size:calc(18px*var(--k))}
+.box select{flex:1;width:100%;border:0;background:none;outline:0}.box option{background:var(--fg);color:var(--bg)}
+.times .box input,.times.pool .box input{font-size:calc(16px*var(--k))}.box span{font-weight:400;color:var(--soft);padding:0 0 0 8px}
+#ov textarea{border:1px solid transparent;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:10px}
+.wein input{border:1px solid transparent;border-radius:10px;background:color-mix(in srgb,currentColor 7%,transparent);font-weight:500;font-size:calc(18px*var(--k))}.wein b{font-size:calc(17px*var(--k))}
+.btn{min-height:48px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);font-weight:500;font-size:calc(16px*var(--k))}
+.seg button{min-height:44px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);font-weight:500}
+.tabs{border-radius:12px}.tabs button{border:0;border-radius:8px;min-height:40px}
+.rb{border-radius:10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent);font-weight:500}
+.rb:active,.btn:active,.seg button:active{transform:scale(.97)}
+.fuenf button,.hd,.td,.te{border-radius:10px}
+.step output{font-weight:600;font-size:calc(22px*var(--k))}.step>span:first-child,.times>div{font-weight:500;font-size:calc(16px*var(--k))}
+.list button,.list .r{font-weight:500;font-size:calc(16px*var(--k));border-top-width:1px}
+.unit{border-top:1px solid var(--faint)}.unit h3{font-weight:600;font-stretch:96%;font-size:calc(20px*var(--k))}
+.ton #ov .hero svg.i,.ton.hell #ov .hero svg.i{background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;border-radius:12px;width:56px;height:56px;padding:14px;stroke-width:1.5}
+.hero b{font-size:calc(22px*var(--k))}.hero span{font-size:calc(16px*var(--k))}
+.bar,.ton #ov .bar{box-shadow:none;background:color-mix(in srgb,currentColor 12%,transparent);height:8px;border-radius:4px}.bar i{border-radius:4px}
+.orden span{background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;border-radius:8px;font-weight:500}
+.da .wa span{color:#4cc38a}.ton.hell .da .wa span{color:#16803c}
+.ton .c-swim{--sc:var(--swim);--si:var(--swimi)}.ton .c-bike{--sc:var(--bike);--si:var(--bikei)}.ton .c-run{--sc:var(--run);--si:var(--runi)}
+#toast{border-radius:12px;font-weight:500}
+.msg .tx,.msg.u .tx,.live.denkt{border-radius:12px}.ki-in{border-radius:14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent)}.ki-go,.ki-bild{border-radius:10px}.ki-chips button,.ask button,.did button{border-radius:10px;border-width:1px;font-weight:500}
+
+/* Raster der Seite „Mehr“ ohne Claude */
+.bento>.l{grid-area:l}
+.help.frei{grid-template-rows:repeat(6,minmax(0,1fr));grid-template-areas:"g g g k k k" "s s s z z z" "f f f y y y" "l l l d d d" "u u u o o o" "t t t m m m"}
+@media (orientation:landscape){.help.frei{grid-template-rows:repeat(3,minmax(0,1fr));grid-template-areas:"g g k k s s z z" "f f y y l l d d" "u u o o t t m m"}}

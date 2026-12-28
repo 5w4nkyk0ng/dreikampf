@@ -1,0 +1,57 @@
+/* Ein Farbton in Abstufungen auf Schwarz. Farbe trägt nur, was mit Training zu tun hat, alles andere bleibt grau. */
+.ton{--t1:color-mix(in oklab,var(--base) 13%,#050608);--t2:color-mix(in oklab,var(--base) 25%,#06070a);--t3:color-mix(in oklab,var(--base) 46%,#06070a);--t4:var(--base);--t5:color-mix(in oklab,var(--base) 42%,#fff);--on:#04070c;--g1:#33373f;--g2:#202329;--line2:color-mix(in srgb,var(--base) 26%,transparent)}
+.ton.hell{--t1:color-mix(in oklab,var(--base) 9%,#fff);--t2:color-mix(in oklab,var(--base) 20%,#fff);--t3:color-mix(in oklab,var(--base) 38%,#fff);--t5:color-mix(in oklab,var(--base) 60%,#000);--g1:#dfe1e5;--g2:#eceef0}
+.ton #app{--sig:var(--fg)}
+.ton .card{--soft:color-mix(in srgb,currentColor 66%,transparent);--faint:color-mix(in srgb,currentColor 17%,transparent);background:var(--t1);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line2)}
+.ton .card::after{background:radial-gradient(200px at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--base) 30%,transparent),transparent)}
+@media(hover:hover){.ton button.card:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--base) 60%,transparent)}}
+.ton .stat>.a,.ton .health>.s,.ton .help>.w,.ton .hot{background:var(--t3)}
+.ton .next:not(.hot),.ton .stat>.e,.ton .health>.t,.ton .help>.k,.ton .week .p{background:var(--t2)}
+.ton button.card:active,.ton button.card.on{color:var(--bg)}
+.ton .lab svg.i,.ton .set svg.i,.ton .go>.in>svg.i:not(.scene){color:var(--t5)}
+.ton .card.on svg.i,.ton .card:active svg.i{color:inherit}
+.ton nav .inv{background:var(--t4);color:var(--on)}.ton nav .lay{color:color-mix(in srgb,var(--fg) 74%,transparent)}
+/* Diagramme */
+.ton .plot{color:var(--t4)}.ton .plot text{fill:color-mix(in srgb,var(--fg) 62%,transparent)}.ton .plot text.v{fill:var(--fg)}
+.ton #ov .plot text{fill:color-mix(in srgb,var(--bg) 66%,transparent)}.ton #ov .plot text.v{fill:var(--bg)}.ton #ov .plot{--sig:var(--bg)}
+.ton .card.on .plot text,.ton .card:active .plot text{fill:currentColor}
+.ton .tank i,.ton .gauge i{background:var(--t4)}
+/* Drei Töne für drei Sportarten */
+.ton{--swim:color-mix(in oklab,var(--base) 58%,#000);--swimi:#fff;--bike:var(--base);--bikei:#04070c;--run:color-mix(in oklab,var(--base) 34%,#fff);--runi:#04070c}
+.c-swim{--sc:var(--swim);--si:var(--swimi)}.c-bike{--sc:var(--bike);--si:var(--bikei)}.c-run{--sc:var(--run);--si:var(--runi)}
+html:not(.ton) [class*=c-]{--sc:currentColor}
+.ring g circle{stroke:var(--sc)}.ton .split i{background:var(--sc)!important}
+.ton #ov{--sig:var(--t4)}.ton #ov .hero svg.i{background:var(--bg);color:var(--t5);border-radius:28%;padding:.16em;stroke-width:1.8}.ton.hell #ov .hero svg.i{color:var(--base)}
+.ton #ov .box:focus-within,.ton #ov textarea:focus{border-color:var(--t4)}
+.ton #toast{background:var(--fg);color:var(--bg);box-shadow:0 0 0 1px var(--line2)}
+/* Kalender: Training farbig, Termine grau, Tageslicht als leichte Aufhellung */
+.ton .week .k{background:var(--t1)}
+.ton .bd{--n:rgba(0,0,0,.62);background:linear-gradient(to bottom,var(--n) 0,var(--n) var(--a),transparent var(--b),transparent var(--c1),var(--n) var(--d),var(--n) 100%);border-radius:10px;margin-inline:1px}
+.ton.hell .bd{--n:rgba(0,0,0,.1)}
+.ton .full .bd{background-image:repeating-linear-gradient(-45deg,var(--faint) 0 1.5px,transparent 1.5px 10px)}
+.ton .ses{background:var(--sc);--inv:var(--si)}
+.ton .ses.ok{background:var(--sc);box-shadow:inset 0 0 0 2px var(--fg)}.ton .ses.ok>*{color:var(--si)}
+.ton .ses.late{background:none;box-shadow:inset 0 0 0 1.5px var(--faint)}.ton .ses.late>*{color:var(--soft)}
+.ton .ses.race{background:var(--fg)}.ton .ses.race>*{color:var(--bg)}
+.ton .bz{background:var(--g1)}.ton .bz.schule{background:var(--g2)}.ton .bz.free{background:none}
+.ton .bz:active,.ton .bz.on{background:var(--fg);color:var(--bg)}
+.ton .alld button{box-shadow:inset 0 0 0 1px var(--faint)}.ton .alld .off{background:var(--g1);box-shadow:none}
+.ton .col.now .hd b{background:var(--t4);color:var(--on)}.ton .nowline{border-color:var(--fg)}.ton .nowline::before{background:var(--fg)}
+.ton .mgrid .now{background:var(--t4);color:var(--on)}
+/* Ruhige Landschaft im Eintragen-Feld */
+.bgi{display:none}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}html:not(.ton) .scene{display:none}
+.s1{fill:color-mix(in oklab,var(--base) 58%,#000)}.s2{fill:color-mix(in oklab,var(--base) 38%,#000)}.s3{fill:color-mix(in oklab,var(--base) 20%,#000)}
+.hell .s1{fill:color-mix(in oklab,var(--base) 55%,#fff)}.hell .s2{fill:color-mix(in oklab,var(--base) 72%,#fff)}.hell .s3{fill:var(--base)}
+.in:has(>.scene){padding-top:clamp(9px,min(7cqh,7cqw),24px)}
+.go .in{justify-content:flex-start!important;gap:0}.go svg.i{width:clamp(34px,min(27cqh,30cqw),96px)!important;height:clamp(34px,min(27cqh,30cqw),96px)!important;flex:none}
+.welle{animation:welle 14s linear infinite}.w2{animation-duration:19s;animation-direction:reverse}.w3{animation-duration:11s}@keyframes welle{to{transform:translateX(-100px)}}
+.enter .flaeche,#ov .flaeche{transform-box:fill-box;transform-origin:50% 100%;animation:hoch 1s var(--spring) .12s backwards}
+.konf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8}.konf i{position:absolute;left:50%;top:58%}
+.lab small{font-weight:500;color:var(--soft);font-size:.82em}
+/* Ringe und Punkte */
+.rt{text-align:center;font-size:calc(clamp(13px,min(12cqh,9cqw),20px)*var(--k));white-space:nowrap;color:var(--soft)}.rt b{color:var(--fg)}.card.on .rt b,.card:active .rt b{color:inherit}
+.week .p .in{gap:2px;padding-inline:8px}.ring{margin:0!important}.ring .v{stroke:var(--sc)!important}
+.dots{position:absolute;left:0;right:0;bottom:-2px;display:flex;justify-content:center;gap:2px}.dots u{width:5px;height:5px;border-radius:50%;background:var(--sc)}
+#ov .dots{bottom:10%;gap:4px}#ov .dots u,#ov .legend i[class*=c-]{width:10px;height:10px;box-shadow:0 0 0 1px rgba(0,0,0,.4)}.legend i[class*=c-]{background:var(--sc)}
+.mgrid .did::after,.mgrid .now::after{display:none!important}
